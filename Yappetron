@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yappetron – Game and chat at ease.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #f5f5f5;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: #0b1020;
+      border-bottom: 1px solid #22263a;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #61dafb;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #d0d4ff;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #22c55e);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #d0d4ff;
+      border: 1px solid #3b3f63;
+    }
+
+    .btn-ghost:hover {
+      background: #11152a;
+    }
+
+    main {
+      padding: 2.5rem 2.5rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #c3c7ff;
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: #9ca3ff;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      border: 1px solid #1f2937;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: #cbd5f5;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #a5b4fc;
+    }
+
+    .hero-card li::before {
+      content: "• ";
+      color: #22c55e;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    section p.section-desc {
+      font-size: 0.95rem;
+      color: #c3c7ff;
+      margin-bottom: 1.2rem;
+      max-width: 40rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 0.9rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid #1f2937;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #cbd5f5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: #111827;
+      color: #9ca3ff;
+      margin-bottom: 0.4rem;
+    }
+
+    .games-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .games-list li {
+      background: #020617;
+      border-radius: 0.8rem;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid #1f2937;
+      font-size: 0.9rem;
+    }
+
+    .games-list span {
+      display: block;
+      font-size: 0.78rem;
+      color: #9ca3ff;
+      margin-top: 0.2rem;
+    }
+
+    .auth-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .auth-box {
+      background: #020617;
+      border-radius: 0.9rem;
+      padding: 1.2rem 1.3rem;
+      border: 1px solid #1f2937;
+    }
+
+    .auth-box h3 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .auth-box label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+      color: #9ca3ff;
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.4rem;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .auth-box input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 1px #6366f1;
+    }
+
+    .auth-box small {
+      font-size: 0.75rem;
+      color: #9ca3ff;
+    }
+
+    footer {
+      padding: 1.5rem 2.5rem 2rem;
+      border-top: 1px solid #111827;
+      font-size: 0.8rem;
+      color: #9ca3ff;
+      text-align: center;
+      background: #020617;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem 1.2rem;
+      }
+
+      main {
+        padding: 2rem 1.2rem 3rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Yappetron</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#games">Games</a>
+      <a href="#chat-stream">Chat & Stream</a>
+      <a href="#auth">Sign up</a>
+      <button class="btn btn-ghost">Log in</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-tagline">Game and chat at ease.</div>
+        <h1>Play, chat, and stream with just one account.</h1>
+        <p>
+          Yappetron is a gaming platform where anyone on the internet can create a simple username/password
+          account, jump into games, and host private chats or streams with friends—no public lobbies, just your crew.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Create your account</button>
+          <button class="btn btn-ghost">Browse games</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>How Yappetron works</h2>
+        <p>Create an account, pick a game, start a chat or stream, and invite friends via a private link.</p>
+        <ul>
+          <li>Simple username/password sign-up</li>
+          <li>Private, link-only chat & stream rooms</li>
+          <li>Up to 10 curated games to explore</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <h2>Platform features</h2>
+      <p class="section-desc">
+        Everything on Yappetron is built around low-friction play and private social spaces. You control who joins your games and streams.
+      </p>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="badge">Accounts</div>
+          <h3>Quick sign-up</h3>
+          <p>
+            Create an account with just a username and password. Once you’re in, your profile follows you across games, chats, and streams.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Privacy</div>
+          <h3>Invite-only rooms</h3>
+          <p>
+            Start a chat or stream and share a unique invite link with friends. Only people with the link can join your room.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Gaming</div>
+          <h3>Curated game library</h3>
+          <p>
+            Jump into a focused set of up to 10 games—no clutter, just titles that are easy to learn and fun with friends.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section id="games">
+      <h2>Game library</h2>
+      <p class="section-desc">
+        A variety of games to match different moods—from action and adventure to chill building and strategy.
+      </p>
+      <ul class="games-list">
+        <li>
+          <strong>Blox Fruits</strong>
+          <span>Action RPG inspired adventure with fruit-based powers and exploration.</span>
+        </li>
+        <li>
+          <strong>Grow a Garden</strong>
+          <span>Relaxing builder where you plant, water, and design your dream garden.</span>
+        </li>
+        <li>
+          <strong>Sky Clash Arena</strong>
+          <span>Fast-paced aerial combat with team-based matches.</span>
+        </li>
+        <li>
+          <strong>Dungeon Delvers</strong>
+          <span>Co-op dungeon crawler with loot, traps, and boss fights.</span>
+        </li>
+        <li>
+          <strong>Pixel Racers</strong>
+          <span>Top-down racing with tight tracks and online leaderboards.</span>
+        </li>
+        <li>
+          <strong>Island Tycoon</strong>
+          <span>Build and manage your own island resort empire.</span>
+        </li>
+        <li>
+          <strong>Block Builders</strong>
+          <span>Creative sandbox for building worlds with friends.</span>
+        </li>
+        <li>
+          <strong>Galaxy Traders</strong>
+          <span>Strategy game about trading, alliances, and space exploration.</span>
+        </li>
+        <li>
+          <strong>Rhythm Rush</strong>
+          <span>Music-based runner where you dodge and tap to the beat.</span>
+        </li>
+        <li>
+          <strong>Battle Chess Online</strong>
+          <span>Classic chess with ranked matchmaking and friend lobbies.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Chat & Stream -->
+    <section id="chat-stream">
+      <h2>Chat & stream spaces</h2>
+      <p class="section-desc">
+        Create your own chat or stream room, then share a private invite link with friends. No public discovery, no randoms.
+      </p>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="badge">Chat</div>
+          <h3>Create a chat room</h3>
+          <p>
+            Start a text or voice chat room tied to a game session or just to hang out. Each room has its own invite link.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Streaming</div>
+          <h3>Host a stream</h3>
+          <p>
+            Stream your gameplay to invited friends only. They can watch, react, and chat in real time while you play.
+          </p>
+        </div>
+        <div class="card">
+          <div class="badge">Invites</div>
+          <h3>Link-based access</h3>
+          <p>
+            Copy the room link and send it to your friends. Only people with the link—and a Yappetron account—can join.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth mockup -->
+    <section id="auth">
+      <h2>Sign up & log in</h2>
+      <p class="section-desc">
+        This is a front-end mockup of how your authentication could look. You’d wire this up to your backend later.
+      </p>
+      <div class="auth-section">
+        <div class="auth-box">
+          <h3>Create an account</h3>
+          <form>
+            <label for="signup-username">Username</label>
+            <input id="signup-username" type="text" placeholder="Choose a username" />
+            <label for="signup-password">Password</label>
+            <input id="signup-password" type="password" placeholder="Create a password" />
+            <button type="button" class="btn btn-primary" style="width:100%; margin-top:0.4rem;">
+              Sign up
+            </button>
+            <small>By signing up, you’ll be able to access all games, chats, and streams.</small>
+          </form>
+        </div>
+        <div class="auth-box">
+          <h3>Log in</h3>
+          <form>
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" placeholder="Your username" />
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Your password" />
+            <button type="button" class="btn btn-ghost" style="width:100%; margin-top:0.4rem;">
+              Log in
+            </button>
+            <small>Already have an account? Jump back into your games and rooms.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Yappetron · Game and chat at ease. · Prototype layout – wire this up to your backend and real game clients.
+  </footer>
+</body>
+</html>
